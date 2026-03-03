@@ -1,0 +1,53 @@
+﻿@model List<OlympicsFlags.Models.CountrySport>
+
+@{
+    var games = ViewBag.Games as List<string> ?? new();
+    var categories = ViewBag.Categories as List<string> ?? new();
+    string pageTitle = ViewBag.Title as string ?? "Flags";
+}
+
+<style>
+    .layout { display: flex; gap: 30px; }
+    .sidebar { width: 250px; border-right: 1px solid #ccc; padding-right: 15px; }
+    .flags { display: flex; flex-wrap: wrap; gap: 15px; }
+    .flag-card { width: 100px; text-align: center; }
+    .flag-card img { width: 80px; border: 1px solid #ccc; border-radius: 6px; }
+    .section-title { font-weight: bold; margin-top: 15px; }
+    .sidebar a { display: block; margin: 5px 0; text-decoration: none; }
+    .sidebar a:hover { text-decoration: underline; }
+</style>
+
+<h2>@pageTitle</h2>
+
+<div class="layout">
+
+    <div class="sidebar">
+        <div class="section-title">Filter by Game</div>
+        <a asp-controller="Home" asp-action="Index">ALL</a>
+        @foreach (var g in games)
+        {
+            <a asp-controller="Home" asp-action="ByGame" asp-route-id="@g">@g</a>
+        }
+
+        <div class="section-title">Filter by Category</div>
+        <a asp-controller="Home" asp-action="Index">ALL</a>
+        @foreach (var c in categories)
+        {
+            <a asp-controller="Home" asp-action="ByCategory" asp-route-id="@c">@c</a>
+        }
+    </div>
+
+    <div class="flags">
+        @foreach (var item in Model)
+        {
+            var tooltip = $"{item.Country} | {item.Game} | {item.Category}";
+            var imgUrl = $"https://flagcdn.com/w80/{item.FlagCode}.png";
+
+            <div class="flag-card">
+                <img src="@imgUrl" alt="@item.Country" title="@tooltip" />
+                <div>@item.Country</div>
+            </div>
+        }
+    </div>
+
+</div>
